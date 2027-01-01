@@ -98,3 +98,28 @@ class FormattedTransferTest(TransferTest):
     expectedOutputs = ["^x<nofmt>$ ^x$",
                        "[[a:b;]]^y<yesfmt>$ [[a:b;]]^y$"]
 
+
+
+class RejectSuperblankTest(TransferTest):
+    t1xdata = "data/reject-superblanks.t1x"
+    bindata = "data/reject-superblanks.t1x.bin"
+    inputs = [
+        "^a<one><sg>/A<one><sg>$   ^b<np><sg>/B<np><sg>$",
+        "^a<one><sg>/A<one><sg>$ [<h1>]  ^b<np><sg>/B<np><sg>$",
+        "^a<one><sg>/A<one><sg>$ ^b<np><sg>/B<np><sg>$",
+        "[lead] ^a<one><sg>/A<one><sg>$ [keep] ^b<np><sg>/B<np><sg>$ [tail]",
+        "^a<two><sg>/A<two><sg>$ [internal] ^x<adj><sg>/X<adj><sg>$ [boundary] ^b<np><sg>/B<np><sg>$",
+        "^a<twoexplicit><sg>/A<twoexplicit><sg>$ [internal] ^x<adj><sg>/X<adj><sg>$ [boundary] ^b<np><sg>/B<np><sg>$",
+        "^a<zero><sg>/A<zero><sg>$ [keep] ^b<np><sg>/B<np><sg>$",
+        "^a<normal><sg>/A<normal><sg>$ [keep] ^b<np><sg>/B<np><sg>$",
+    ]
+    expectedOutputs = [
+        "^A<one><sg>$   ^B<np><sg>$",
+        "^A<one><sg>$ [<h1>]  ^B<np><sg>$",
+        "^A<one><sg>$ ^B<np><sg>$",
+        "[lead] ^A<one><sg>$ [keep] ^B<np><sg>$ [tail]",
+        "^A<two><sg>$^X<adj><sg>$ [internal]  [boundary] ^B<np><sg>$",
+        "^A<twoexplicit><sg>$ [internal] ^X<adj><sg>$ [boundary] ^B<np><sg>$",
+        "^A<zero><sg>$ [keep] ^B<np><sg>$",
+        "^A<normal><sg>$^B<np><sg>$ [keep] ",
+    ]

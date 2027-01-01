@@ -1354,7 +1354,7 @@ Transfer::applyRule()
     }
   }
 
-  words_to_consume = processRule(lastrule);
+  words_to_consume = processRule(lastrule, true);
   lastrule = NULL;
 
   if(word)
