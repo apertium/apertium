@@ -80,6 +80,7 @@ protected:
   virtual UString processChunk(xmlNode* element) = 0;
 
   int processRule(xmlNode* localroot);
+  int processRule(xmlNode* localroot, bool skip_replayed_word_blanks);
   int processInstruction(xmlNode* localroot);
   int processRejectCurrentRule(xmlNode* localroot);
   int processChoose(xmlNode* localroot);

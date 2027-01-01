@@ -118,6 +118,7 @@ Makefile.in
 /tests/sh/run.trs
 **/.mypy_cache/
 /tests/data/nno-nob.t1x.bin
+/tests/data/reject-superblanks.t1x.bin
 /tests/test-suite.log
 /compile_commands.json
 

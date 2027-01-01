@@ -3,6 +3,7 @@
 #include <lttoolbox/string_utils.h>
 #include <lttoolbox/compression.h>
 #include <apertium/trx_reader.h>
+#include <algorithm>
 
 using namespace std;
 
@@ -246,6 +247,13 @@ TransferBase::evalString(xmlNode* element)
 int
 TransferBase::processRule(xmlNode* localroot)
 {
+  return processRule(localroot, false);
+}
+
+int
+TransferBase::processRule(xmlNode* localroot, bool skip_replayed_word_blanks)
+{
+  const size_t initial_blank_count = blank_queue.size();
   int words_to_consume = -1;
   // iterating over the <action> tag
   for (auto i : children(localroot)) {
@@ -256,9 +264,19 @@ TransferBase::processRule(xmlNode* localroot)
       break;
     }
   }
-  // flush remaining non-space blanks
+  // Transfer shifts consume a prefix of words. Its inter-word blanks
+  // after that prefix will be read again with the rest of the input.
+  size_t replayed_blank_count = 0;
+  if (skip_replayed_word_blanks && words_to_consume >= 0) {
+    const size_t consumed_blank_count = words_to_consume > 0
+      ? std::min(initial_blank_count, static_cast<size_t>(words_to_consume - 1))
+      : 0;
+    replayed_blank_count = initial_blank_count - consumed_blank_count;
+  }
+  // Flush remaining non-space blanks, except those that will be replayed.
+  // Blanks already emitted by <b/> have already been popped from the queue.
   while (!blank_queue.empty()) {
-    if (blank_queue.front() != " "_u) {
+    if (blank_queue.size() > replayed_blank_count && blank_queue.front() != " "_u) {
       write(blank_queue.front(), output);
     }
     blank_queue.pop();

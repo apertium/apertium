@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<transfer>
+  <section-def-cats>
+    <def-cat n="shift-one"><cat-item tags="one.*"/></def-cat>
+    <def-cat n="shift-two"><cat-item tags="two.*"/></def-cat>
+    <def-cat n="shift-two-explicit"><cat-item tags="twoexplicit.*"/></def-cat>
+    <def-cat n="shift-zero"><cat-item tags="zero.*"/></def-cat>
+    <def-cat n="normal"><cat-item tags="normal.*"/></def-cat>
+    <def-cat n="middle"><cat-item tags="adj.*"/></def-cat>
+    <def-cat n="last"><cat-item tags="np.*"/></def-cat>
+  </section-def-cats>
+  <section-rules>
+    <rule>
+      <pattern><pattern-item n="shift-one"/><pattern-item n="last"/></pattern>
+      <action>
+        <out><lu><clip pos="1" side="tl" part="whole"/></lu></out>
+        <reject-current-rule shifting="yes"/>
+      </action>
+    </rule>
+    <rule>
+      <pattern><pattern-item n="shift-two"/><pattern-item n="middle"/><pattern-item n="last"/></pattern>
+      <action>
+        <out><lu><clip pos="1" side="tl" part="whole"/></lu><lu><clip pos="2" side="tl" part="whole"/></lu></out>
+        <reject-current-rule shifting="2"/>
+      </action>
+    </rule>
+    <rule>
+      <pattern><pattern-item n="shift-two-explicit"/><pattern-item n="middle"/><pattern-item n="last"/></pattern>
+      <action>
+        <out><lu><clip pos="1" side="tl" part="whole"/></lu><b/><lu><clip pos="2" side="tl" part="whole"/></lu></out>
+        <reject-current-rule shifting="2"/>
+      </action>
+    </rule>
+    <rule>
+      <pattern><pattern-item n="shift-zero"/><pattern-item n="last"/></pattern>
+      <action><reject-current-rule shifting="no"/></action>
+    </rule>
+    <rule>
+      <pattern><pattern-item n="normal"/><pattern-item n="last"/></pattern>
+      <action><out><lu><clip pos="1" side="tl" part="whole"/></lu><lu><clip pos="2" side="tl" part="whole"/></lu></out></action>
+    </rule>
+    <rule>
+      <pattern><pattern-item n="last"/></pattern>
+      <action><out><lu><clip pos="1" side="tl" part="whole"/></lu></out></action>
+    </rule>
+  </section-rules>
+</transfer>
